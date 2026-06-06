@@ -1,0 +1,81 @@
+================================================================
+               GIT COMMAND REFERENCE CHEAT SHEET
+================================================================
+
+----------------------------------------------------------------
+  CREATE & CLONE
+----------------------------------------------------------------
+touch filename.txt              Create an empty file
+mkdir folder-name               Create a folder
+git init                        Init a new local repo
+git clone <HTTPS>               Clone a remote repo
+
+----------------------------------------------------------------
+  STAGE & COMMIT
+----------------------------------------------------------------
+git add --all                   Stage all changes
+git commit -m "message"         Commit with a message
+git restore --staged .          Unstage everything
+git restore .                   Discard working-dir changes  ⚠ irreversible
+git reset                       Unstage all (keeps changes)
+
+----------------------------------------------------------------
+  REMOVE FROM GIT
+----------------------------------------------------------------
+git rm -r <folder>              Remove tracked folder
+git rm -rf <file>               Force-remove tracked file
+
+----------------------------------------------------------------
+  INSPECT & DIFF
+----------------------------------------------------------------
+git log                         Full commit history
+git log --oneline               Compact history
+git diff <newID> <oldID>        Diff between two commits
+git show HEAD:one.txt           View file at HEAD
+git show HEAD:folder/three.txt  View nested file at HEAD
+git checkout <commit>           Visit old commit (detached HEAD) — read-only
+
+----------------------------------------------------------------
+  BRANCHES
+----------------------------------------------------------------
+git branch                      List branches
+git branch <name>               Create a branch
+git checkout <branch>           Switch to branch
+git branch -D <branch>          Force-delete branch  ⚠ permanent
+
+  -- From feature branch:
+git merge main -m "merging main into <branch>"
+
+  -- From main:
+git merge <branch> -m "merging <branch> into main"
+
+----------------------------------------------------------------
+  REMOTE & SYNC
+----------------------------------------------------------------
+git push                        Push current branch
+git push origin <branch>        Push a specific branch
+git fetch                       Download remote changes
+git merge                       Merge fetched changes (manual pull)
+git pull                        Fetch + merge in one step
+
+----------------------------------------------------------------
+  STASH
+----------------------------------------------------------------
+git stash                       Save dirty work aside
+git stash list                  List all stashes
+git stash pop                   Apply latest stash + remove it
+git stash apply                 Apply latest stash, keep in list
+git stash drop                  Delete latest stash
+
+----------------------------------------------------------------
+  QUICK NOTES
+----------------------------------------------------------------
+• git pull  =  git fetch + git merge (combined)
+• git stash pop   removes stash after applying
+• git stash apply keeps stash in the list
+
+  Extra commands worth learning next:
+  git rebase          Alternative to merge (cleaner history)
+  git cherry-pick     Apply a single commit from another branch
+  git tag             Mark a release/version
+================================================================
